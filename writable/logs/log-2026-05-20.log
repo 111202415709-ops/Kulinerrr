@@ -1,0 +1,162 @@
+ERROR - 2026-05-20 08:44:18 --> Error connecting to the database: mysqli_sql_exception: Unknown database 'kuliner_db' in C:\Users\Hikmal\project2\kuliner-app\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Hikmal\project2\kuliner-app\system\Database\MySQLi\Connection.php(201): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'kuliner_db', 3306, '', 0)
+#1 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(555): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseBuilder.php(1647): CodeIgniter\Database\BaseConnection->query('SELECT `culinar...', Array, false)
+#4 C:\Users\Hikmal\project2\kuliner-app\system\Model.php(195): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Hikmal\project2\kuliner-app\system\BaseModel.php(615): CodeIgniter\Model->doFind(false, NULL)
+#6 C:\Users\Hikmal\project2\kuliner-app\app\Controllers\Home.php(22): CodeIgniter\BaseModel->find()
+#7 C:\Users\Hikmal\project2\kuliner-app\system\CodeIgniter.php(974): App\Controllers\Home->index()
+#8 C:\Users\Hikmal\project2\kuliner-app\system\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#9 C:\Users\Hikmal\project2\kuliner-app\system\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 C:\Users\Hikmal\project2\kuliner-app\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 C:\Users\Hikmal\project2\kuliner-app\system\rewrite.php(44): require_once('C:\\Users\\Hikmal...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: Unknown database 'kuliner_db' in C:\Users\Hikmal\project2\kuliner-app\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(555): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseBuilder.php(1647): CodeIgniter\Database\BaseConnection->query('SELECT `culinar...', Array, false)
+#3 C:\Users\Hikmal\project2\kuliner-app\system\Model.php(195): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\Hikmal\project2\kuliner-app\system\BaseModel.php(615): CodeIgniter\Model->doFind(false, NULL)
+#5 C:\Users\Hikmal\project2\kuliner-app\app\Controllers\Home.php(22): CodeIgniter\BaseModel->find()
+#6 C:\Users\Hikmal\project2\kuliner-app\system\CodeIgniter.php(974): App\Controllers\Home->index()
+#7 C:\Users\Hikmal\project2\kuliner-app\system\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+#8 C:\Users\Hikmal\project2\kuliner-app\system\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\Users\Hikmal\project2\kuliner-app\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\Users\Hikmal\project2\kuliner-app\system\rewrite.php(44): require_once('C:\\Users\\Hikmal...')
+#13 {main}
+CRITICAL - 2026-05-20 08:44:18 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: Unknown database 'kuliner_db'
+[Method: GET, Route: /]
+in SYSTEMPATH\Database\BaseConnection.php on line 606.
+ 1 SYSTEMPATH\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1647): CodeIgniter\Database\BaseConnection->query('SELECT `culinary_places`.*, `categories`.`name` as `category_name`, `users`.`username` as `contributor_name`, `photos`.`filename` as `primary_photo`, (6371 * acos(cos(radians(-7.052)) * cos(radians(latitude)) * cos(radians(longitude) - radians(110.4371)) + sin(radians(-7.052)) * sin(radians(latitude)))) AS distance
+FROM `culinary_places`
+LEFT JOIN `categories` ON `categories`.`id` = `culinary_places`.`category_id`
+LEFT JOIN `users` ON `users`.`id` = `culinary_places`.`user_id`
+LEFT JOIN `photos` ON `photos`.`culinary_place_id` = `culinary_places`.`id` AND `photos`.`is_primary` = 1
+WHERE `culinary_places`.`status` = :culinary_places.status:
+AND `culinary_places`.`is_permanently_closed` = :culinary_places.is_permanently_closed:
+ORDER BY `distance` ASC
+ LIMIT 8', [...], false)
+ 3 SYSTEMPATH\Model.php(195): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(615): CodeIgniter\Model->doFind(false, null)
+ 5 APPPATH\Controllers\Home.php(22): CodeIgniter\BaseModel->find()
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Home->index()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Home))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Hikmal\\project2\\kuliner-app\\public\\index.php')
+ERROR - 2026-05-20 08:49:15 --> Error connecting to the database: mysqli_sql_exception: Unknown database 'kuliner_db' in C:\Users\Hikmal\project2\kuliner-app\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Hikmal\project2\kuliner-app\system\Database\MySQLi\Connection.php(201): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'kuliner_db', 3306, '', 0)
+#1 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(555): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(1704): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#4 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(1724): CodeIgniter\Database\BaseConnection->listTables()
+#5 C:\Users\Hikmal\project2\kuliner-app\system\Database\MigrationRunner.php(821): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#6 C:\Users\Hikmal\project2\kuliner-app\system\Database\MigrationRunner.php(173): CodeIgniter\Database\MigrationRunner->ensureTable()
+#7 C:\Users\Hikmal\project2\kuliner-app\system\Commands\Database\Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#8 C:\Users\Hikmal\project2\kuliner-app\system\CLI\SignalTrait.php(245): CodeIgniter\Commands\Database\Migrate::CodeIgniter\Commands\Database\{closure}()
+#9 C:\Users\Hikmal\project2\kuliner-app\system\Commands\Database\Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked(Object(Closure))
+#10 C:\Users\Hikmal\project2\kuliner-app\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\Migrate->run(Array)
+#11 C:\Users\Hikmal\project2\kuliner-app\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#12 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(442): CodeIgniter\CLI\Console->run()
+#13 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#14 C:\Users\Hikmal\project2\kuliner-app\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#15 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: Unknown database 'kuliner_db' in C:\Users\Hikmal\project2\kuliner-app\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(555): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(1704): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#3 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(1724): CodeIgniter\Database\BaseConnection->listTables()
+#4 C:\Users\Hikmal\project2\kuliner-app\system\Database\MigrationRunner.php(821): CodeIgniter\Database\BaseConnection->tableExists('migrations')
+#5 C:\Users\Hikmal\project2\kuliner-app\system\Database\MigrationRunner.php(173): CodeIgniter\Database\MigrationRunner->ensureTable()
+#6 C:\Users\Hikmal\project2\kuliner-app\system\Commands\Database\Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest(NULL)
+#7 C:\Users\Hikmal\project2\kuliner-app\system\CLI\SignalTrait.php(245): CodeIgniter\Commands\Database\Migrate::CodeIgniter\Commands\Database\{closure}()
+#8 C:\Users\Hikmal\project2\kuliner-app\system\Commands\Database\Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked(Object(Closure))
+#9 C:\Users\Hikmal\project2\kuliner-app\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\Migrate->run(Array)
+#10 C:\Users\Hikmal\project2\kuliner-app\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', Array)
+#11 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(442): CodeIgniter\CLI\Console->run()
+#12 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#13 C:\Users\Hikmal\project2\kuliner-app\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#14 {main}
+ERROR - 2026-05-20 08:49:21 --> Error connecting to the database: mysqli_sql_exception: Unknown database 'kuliner_db' in C:\Users\Hikmal\project2\kuliner-app\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\Hikmal\project2\kuliner-app\system\Database\MySQLi\Connection.php(201): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'kuliner_db', 3306, '', 0)
+#1 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(555): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\Users\Hikmal\project2\kuliner-app\system\Database\Database.php(74): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\Hikmal\project2\kuliner-app\system\Database\Config.php(111): CodeIgniter\Database\Database->loadForge(Object(CodeIgniter\Database\MySQLi\Connection))
+#4 C:\Users\Hikmal\project2\kuliner-app\system\Database\Seeder.php(103): CodeIgniter\Database\Config::forge('default')
+#5 C:\Users\Hikmal\project2\kuliner-app\system\Commands\Database\Seed.php(71): CodeIgniter\Database\Seeder->__construct(Object(Config\Database))
+#6 C:\Users\Hikmal\project2\kuliner-app\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\Seed->run(Array)
+#7 C:\Users\Hikmal\project2\kuliner-app\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('db:seed', Array)
+#8 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(442): CodeIgniter\CLI\Console->run()
+#9 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#10 C:\Users\Hikmal\project2\kuliner-app\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#11 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: Unknown database 'kuliner_db' in C:\Users\Hikmal\project2\kuliner-app\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\Hikmal\project2\kuliner-app\system\Database\BaseConnection.php(555): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\Users\Hikmal\project2\kuliner-app\system\Database\Database.php(74): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\Hikmal\project2\kuliner-app\system\Database\Config.php(111): CodeIgniter\Database\Database->loadForge(Object(CodeIgniter\Database\MySQLi\Connection))
+#3 C:\Users\Hikmal\project2\kuliner-app\system\Database\Seeder.php(103): CodeIgniter\Database\Config::forge('default')
+#4 C:\Users\Hikmal\project2\kuliner-app\system\Commands\Database\Seed.php(71): CodeIgniter\Database\Seeder->__construct(Object(Config\Database))
+#5 C:\Users\Hikmal\project2\kuliner-app\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\Seed->run(Array)
+#6 C:\Users\Hikmal\project2\kuliner-app\system\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('db:seed', Array)
+#7 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(442): CodeIgniter\CLI\Console->run()
+#8 C:\Users\Hikmal\project2\kuliner-app\system\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#9 C:\Users\Hikmal\project2\kuliner-app\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-05-20 08:49:21 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: Unknown database 'kuliner_db'
+[Method: CLI, Route: db:seed/DatabaseSeeder]
+in SYSTEMPATH\Database\BaseConnection.php on line 606.
+ 1 SYSTEMPATH\Database\Database.php(74): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\Config.php(111): CodeIgniter\Database\Database->loadForge(Object(CodeIgniter\Database\MySQLi\Connection))
+ 3 SYSTEMPATH\Database\Seeder.php(103): CodeIgniter\Database\Config::forge('default')
+ 4 SYSTEMPATH\Commands\Database\Seed.php(71): CodeIgniter\Database\Seeder->__construct(Object(Config\Database))
+ 5 SYSTEMPATH\CLI\Commands.php(72): CodeIgniter\Commands\Database\Seed->run([...])
+ 6 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('db:seed', [...])
+ 7 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+ 8 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+ 9 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+ERROR - 2026-05-20 08:49:57 --> Cannot add or update a child row: a foreign key constraint fails (`kuliner_db`.`reviews`, CONSTRAINT `reviews_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE)
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 300.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(300): mysqli->query('INSERT INTO `reviews` (`culinary_place_id`, `user_id`, `rating`, `review_text`, `is_approved`, `created_at`, `updated_at`) VALUES (1, 3, 4, \'Bagus untuk makan sehari-hari. Pelayanannya cepat dan tempatnya bersih.\', 1, \'2026-05-20 08:49:57\', \'2026-05-20 08:49:57\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(908): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `reviews` (`culinary_place_id`, `user_id`, `rating`, `review_text`, `is_approved`, `created_at`, `updated_at`) VALUES (1, 3, 4, \'Bagus untuk makan sehari-hari. Pelayanannya cepat dan tempatnya bersih.\', 1, \'2026-05-20 08:49:57\', \'2026-05-20 08:49:57\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(825): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `reviews` (`culinary_place_id`, `user_id`, `rating`, `review_text`, `is_approved`, `created_at`, `updated_at`) VALUES (1, 3, 4, \'Bagus untuk makan sehari-hari. Pelayanannya cepat dan tempatnya bersih.\', 1, \'2026-05-20 08:49:57\', \'2026-05-20 08:49:57\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2343): CodeIgniter\Database\BaseConnection->query('INSERT INTO `reviews` (`culinary_place_id`, `user_id`, `rating`, `review_text`, `is_approved`, `created_at`, `updated_at`) VALUES (:culinary_place_id:, :user_id:, :rating:, :review_text:, :is_approved:, :created_at:, :updated_at:)', [...], false)
+ 5 APPPATH\Database\Seeds\ReviewSeeder.php(70): CodeIgniter\Database\BaseBuilder->insert([...])
+ 6 SYSTEMPATH\Database\Seeder.php(155): App\Database\Seeds\ReviewSeeder->run()
+ 7 APPPATH\Database\Seeds\DatabaseSeeder.php(16): CodeIgniter\Database\Seeder->call('App\\Database\\Seeds\\ReviewSeeder')
+ 8 SYSTEMPATH\Database\Seeder.php(155): App\Database\Seeds\DatabaseSeeder->run()
+ 9 SYSTEMPATH\Commands\Database\Seed.php(79): CodeIgniter\Database\Seeder->call('App\\Database\\Seeds\\DatabaseSeeder')
+10 SYSTEMPATH\CLI\Commands.php(72): CodeIgniter\Commands\Database\Seed->run([])
+11 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('db:seed', [...])
+12 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+13 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+14 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-05-20 16:53:15 --> CodeIgniter\HTTP\Exceptions\BadRequestException: The URI you submitted has disallowed characters: "@vite"
+[Method: GET, Route: @vite/client]
+in SYSTEMPATH\Router\Router.php on line 766.
+ 1 SYSTEMPATH\Router\Router.php(217): CodeIgniter\Router\Router->checkDisallowedChars('@vite/client')
+ 2 SYSTEMPATH\CodeIgniter.php(852): CodeIgniter\Router\Router->handle('@vite/client')
+ 3 SYSTEMPATH\CodeIgniter.php(464): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 4 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Hikmal\\project2\\kuliner-app\\public\\index.php')

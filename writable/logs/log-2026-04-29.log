@@ -1,0 +1,27 @@
+CRITICAL - 2026-04-29 00:15:09 --> ErrorException: Undefined array key "photo"
+[Method: GET, Route: favorites]
+in APPPATH\Views\favorites\index.php on line 29.
+ 1 APPPATH\Views\favorites\index.php(29): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "photo"', 'D:\\UTS Bisma PWL\\kuliner-app\\app\\Views\\favorites\\index.php', 29)
+ 2 SYSTEMPATH\View\View.php(240): include('D:\\UTS Bisma PWL\\kuliner-app\\app\\Views\\favorites\\index.php')
+ 3 SYSTEMPATH\View\View.php(243): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1254): CodeIgniter\View\View->render('favorites/index', [], true)
+ 5 APPPATH\Controllers\Favorites.php(28): view('favorites/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\Favorites->index()
+ 7 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Favorites))
+ 8 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('D:\\UTS Bisma PWL\\kuliner-app\\public\\index.php')
+CRITICAL - 2026-04-29 02:43:32 --> ErrorException: Cannot redeclare App\Controllers\ContributorController::myOwnReviews()
+[Method: GET, Route: contributor/places/add]
+in APPPATH\Controllers\ContributorController.php on line 269.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-04-29 02:45:52 --> ErrorException: Cannot redeclare App\Controllers\ContributorController::myOwnReviews()
+[Method: GET, Route: contributor/dashboard]
+in APPPATH\Controllers\ContributorController.php on line 269.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-04-29 02:46:07 --> ErrorException: Cannot redeclare App\Controllers\ContributorController::myOwnReviews()
+[Method: GET, Route: contributor/dashboard]
+in APPPATH\Controllers\ContributorController.php on line 269.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
